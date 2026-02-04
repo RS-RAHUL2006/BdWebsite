@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ritika!</title>
+    <style>
+        :root {
+            --bg-color-1: #fddde6;
+            --bg-color-2: #e4d7f7;
+            --bg-color-3: #d1e5f8;
+            --bg-color-4: #f7e1d3;
+            --text-color: #ffffff;
+            --primary-glow: #ff85c0;
+            --secondary-glow: #c79aff;
+            --polaroid-bg: #fffefb;
+            --shadow-color: rgba(0, 0, 0, 0.15);
+            --heart-color: #ff6b81;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            background: linear-gradient(-45deg, var(--bg-color-1), var(--bg-color-2), var(--bg-color-3), var(--bg-color-4));
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-elements span {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: float-up 10s infinite ease-in;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0); opacity: 0; }
+            10%, 90% { opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .main-content {
+            opacity: 0;
+            animation: fade-in 1s forwards;
+        }
+        
+        @keyframes fade-in {
+            to { opacity: 1; }
+        }
+        
+        h1 {
+            font-family: 'Brush Script MT', 'Brush Script Std', cursive;
+            font-size: 5rem;
+            text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow), 0 0 30px #fff, 0 0 40px var(--primary-glow);
+            margin-bottom: 20px;
+            animation: zoom-in-glow 1.5s ease-out forwards;
+            animation-delay: 0.5s;
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        @keyframes zoom-in-glow {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: slide-in-up 1s forwards;
+            text-shadow: 0 0 8px var(--secondary-glow);
+        }
+
+        .subtitle.delay-1 { animation-delay: 1.5s; }
+        .subtitle.delay-2 { animation-delay: 2.5s; }
+
+        @keyframes slide-in-up {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .typing {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: .15em solid var(--text-color);
+            animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+          from { width: 0 }
+          to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+          from, to { border-color: transparent }
+          50% { border-color: var(--text-color); }
+        }
+
+        .slider-section {
+            margin-top: 40px;
+            opacity: 0;
+            animation: slide-in-up 1s forwards;
+            animation-delay: 3.5s;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .slider {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide img {
+            max-width: 90%;
+            max-height: 250px;
+            object-fit: contain;
+            background: var(--polaroid-bg);
+            border: 10px solid var(--polaroid-bg);
+            box-shadow: 0 4px 15px var(--shadow-color), 0 0 5px var(--shadow-color);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .slide:nth-child(2n) img {
+            transform: rotate(3deg);
+        }
+        
+        .slide img:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .slider-nav button {
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            color: var(--primary-glow);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-nav button:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.1);
+        }
+
+        .caption {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-style: italic;
+            text-shadow: 0 0 5px var(--secondary-glow);
+        }
+
+        #surprise-button {
+            margin-top: 40px;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-family: 'Georgia', serif;
+            color: var(--primary-glow);
+            background: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--primary-glow), 0 0 25px var(--primary-glow);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite, slide-in-up 1s forwards;
+            opacity: 0;
+            animation-delay: 4.5s;
+        }
+
+        #surprise-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--primary-glow), 0 0 40px var(--primary-glow);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .surprise-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .surprise-message.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .message-box {
+            background: var(--polaroid-bg);
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px var(--primary-glow);
+            transform: scale(0.5);
+            transition: transform 0.5s ease;
+            max-width: 90%;
+            width: 500px;
+        }
+
+        .surprise-message.visible .message-box {
+            transform: scale(1);
+        }
+
+        .message-box p {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            opacity: 0;
+            animation: message-line-fade-in 1s forwards;
+        }
+
+        .message-box p:nth-child(1) { animation-delay: 0.5s; }
+        .message-box p:nth-child(2) { animation-delay: 1.5s; }
+        .message-box p:nth-child(3) { animation-delay: 2.5s; }
+        .message-box p:nth-child(4) { animation-delay: 3.5s; }
+        .message-box p:nth-child(5) { animation-delay: 4.5s; }
+
+        @keyframes message-line-fade-in {
+            to { opacity: 1; }
+        }
+        
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-glow);
+            opacity: 0;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .pop-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: pop-out 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes pop-out {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: translateY(-80px) scale(1.5); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1.2rem; }
+            .slider-container { height: 250px; }
+            .slide img { max-height: 200px; }
+            .caption { font-size: 1rem; }
+            #surprise-button { font-size: 1.2rem; padding: 12px 25px; }
+            .message-box p { font-size: 1.2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements" id="floating-elements-container"></div>
+    <div id="confetti-container"></div>
+
+    <div class="container">
+        <div class="main-content">
+            <h1>Happy Birthday Ritika 🎂💖</h1>
+            <p class="subtitle delay-1">20 February — The day my world became brighter ✨</p>
+            <p class="subtitle delay-2">Ritika, you are my favorite person forever 🌸</p>
+
+            <div class="slider-section">
+                <div class="slider-container">
+                    <div class="slider">
+                        <div class="slide">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmRjY2U2IiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBmaWxsPSIjN2Y2YzdjIiBkPSJNMjg4IDI1NmE2NCA2NCAwIDEgMCAwLTEyOCA2NCA2NCAwIDAgMCAwIDEyOHptMTQ3LjMgNjEuMWwtMjEuMS0zMy44YTMxLjggMzEuOCAwIDAgMC01MS45LTIuNWwtNjQuMSAxMDMuNGMtMjkuNyAxNS4yLTU3LjktMjAuMy04My4yLTQ1LjZMMTQ4LjkgMjE2LjJhMzIgMzIgMCAwIDAtNTAuMy0zLjhsLTY0IDY0Yy0xOC43IDIxLjktMTUuNCA0Ny40IDQuOCA2OC4zTDI1NiA1MTJsMjU2LTMwMy41Yy00LjQtOS4zLTExLjEtMTYtMTguNy0xOC40eiIvPjxwYXRoIGZpbGw9IiM2YzVmNjgiIGQ9Ik0yNTYgMzUyczY0IDEyOCA5NiA2NGMwIDAgMTI4LTEyOCAyNTYtMTkyVjBIMHYyODhzMTI4IDY0IDI1NiA2NHoiLz48cGF0aCBmaWxsPSIjZmY5ODAwIiBkPSJNNDggMTYwYTMyIDMyIDAgMSAwIDAtNjQgMzIgMzIgMCAwIDAgMCA2NHoiLz48L3N2Zz4=" alt="Cartoon placeholder image 1">
+                        </div>
+                        <div class="slide">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmRjY2U2IiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBmaWxsPSIjN2Y2YzdjIiBkPSJNMzY4IDI1NmE2NCA2NCAwIDEgMCAwLTEyOCA2NCA2NCAwIDAgMCAwIDEyOHptMTQ3LjMgNjEuMWwtMjEuMS0zMy44YTMxLjggMzEuOCAwIDAgMC01MS45LTIuNWwtNjQuMSAxMDMuNGMtMjkuNyAxNS4yLTU3LjktMjAuMy04My4yLTQ1LjZMMjY4LjkgMjE2LjJhMzIgMzIgMCAwIDAtNTAuMy0zLjhsLTY0IDY0Yy0xOC43IDIxLjktMTUuNCA0Ny40IDQuOCA2OC4zTDM3NiA1MTJsMjU2LTMwMy41Yy00LjQtOS4zLTExLjEtMTYtMTguNy0xOC40eiIvPjxwYXRoIGZpbGw9IiM2YzVmNjgiIGQ9Ik0zNzYgMzUyczY0IDEyOCA5NiA2NGMwIDAgMTI4LTEyOCAyNTYtMTkyVjBIMHYyODhzMTI4IDY0IDI1NiA2NHMxMjgtNjQgMTI4LTY0eiIvPjxwYXRoIGZpbGw9IiNmZjk4MDAiIGQ9Ik0xNjggMTYwYTMyIDMyIDAgMSAwIDAtNjQgMzIgMzIgMCAwIDAgMCA2NHoiLz48L3N2Zz4=" alt="Cartoon placeholder image 2">
+                        </div>
+                        <div class="slide">
+                           <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZTlkOWYyIiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMzIgNDgwVjMyYzAgLTE3LjcgMTQuMy0zMiAzMi0zMmgzODRjMTcuNyAwIDMyIDE0LjMgMzIgMzJ2NDQ4YzAgMTcuNy0xNC4zIDMyLTMyIDMySDY0Yy0xNy43IDAtMzItMTQuMy0zMi0zMnoiLz48cGF0aCBmaWxsPSIjNjM2NjYxIiBkPSJNMTkyIDQxNmgyMjRjOC44IDAgMTYtNy4yIDE2LTE2cy03LjItMTYtMTYtMTZIMTkyYy04LjggMC0xNiA3LjItMTYgMTZzNy4yIDE2IDE2IDE2em0wLTgwSDEyOGMtOC44IDAtMTYgNy4yLTE2IDE2czcuMiAxNiAxNiAxNmg2NGM4LjggMCAxNi03LjIgMTYtMTZzLTcuMi0xNi0xNi0xNnptMjU2LTIyNEgxMjBjLTguOCAwLTE2IDcuMi0xNiAxNnM3LjIgMTYgMTYgMTZoMjI4YzguOCAwIDE2LTcuMiAxNi0xNnMtNy4yLTE2LTE2LTE2ek0xMjAgMTYwaDIwMGM4LjggMCAxNi03LjIgMTYtMTZzLTcuMi0xNi0xNi0xNkgxMjBjLTguOCAwLTE2IDcuMi0xNiAxNnM3LjIgMTYgMTYgMTZ6Ii8+PC9zdmc+" alt="Cartoon placeholder image 3">
+                        </div>
+                         <div class="slide">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmVkYWE5IiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBmaWxsPSIjZjRiYzNmIiBkPSJNMjU2IDQ0OGMtMTE0LjkgMC0yMDgtOTMuMS0yMDgtMjA4UzE0MS4xIDMyIDI1NiAzMnM5NiA0MyA5NiAxMjhjMCAzMy4zLTI3LjYgOTYtOTYgOTYtNTIuOSAwLTk2LTQzLTk2LTk2SDQ4YzAgMTE0LjkgOTMuMSAyMDggMjA4IDIwOHMxMTItNTQuNCAxMTItMTI4aDk2YzAgMTE0LjktOTMuMSAyMDgtMjA4IDIwOHoiLz48cGF0aCBmaWxsPSIjZGU1NDUwIiBkPSJNMzY4IDQxNmMtNjEuNyAwLTEzMS4yLTMzLjItMTU0LjctNzEuNGMtMTYuOC0yNy4yLTEyLjItNDcuNyA5LjMtNjguMmw0My41LTQzLjVjMjYuOS0yNS42IDYxLjEtMzcgODguOC0zN2MxMy45IDAgMjcuNyAyLjUgNDAuNyA3LjRMMzY4IDk2bDY0IDY0IDMyIDMyIDMyIDMyLTEyOCAxOTJ6Ii8+PC9zdmc+" alt="Cartoon placeholder image 4">
+                        </div>
+                    </div>
+                    <div class="slider-nav">
+                        <button id="prev-slide">&lt;</button>
+                        <button id="next-slide">&gt;</button>
+                    </div>
+                </div>
+                <p class="caption">Every memory with you is precious 💕</p>
+            </div>
+
+            <button id="surprise-button">Open Your Surprise 🎁</button>
+        </div>
+    </div>
+    
+    <div class="surprise-message" id="surprise-message">
+        <div class="message-box">
+            <p>Ritika ❤️</p>
+            <p>Your smile is my peace 🌷</p>
+            <p>Your laughter is my happiness ✨</p>
+            <p>I’m so lucky to have you in my life 💖</p>
+            <p>Happy Birthday, my love 🎂🌹</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const floatingContainer = document.getElementById('floating-elements-container');
+            const elements = ['💖', '✨', '🌸', '🎈', '⭐', '💕'];
+            for (let i = 0; i < 20; i++) {
+                const span = document.createElement('span');
+                span.textContent = elements[Math.floor(Math.random() * elements.length)];
+                span.style.left = `${Math.random() * 100}vw`;
+                span.style.animationDuration = `${Math.random() * 5 + 8}s`;
+                span.style.animationDelay = `${Math.random() * 5}s`;
+                span.style.fontSize = `${Math.random() * 1.5 + 0.5}rem`;
+                floatingContainer.appendChild(span);
+            }
+            
+            const slider = document.querySelector('.slider');
+            const slides = document.querySelectorAll('.slide');
+            const prevButton = document.getElementById('prev-slide');
+            const nextButton = document.getElementById('next-slide');
+            let currentIndex = 0;
+            let slideInterval;
+
+            function goToSlide(index) {
+                if (index < 0) {
+                    index = slides.length - 1;
+                } else if (index >= slides.length) {
+                    index = 0;
+                }
+                slider.style.transform = `translateX(-${index * 100}%)`;
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                goToSlide(currentIndex + 1);
+            }
+            
+            function prevSlide() {
+                goToSlide(currentIndex - 1);
+            }
+
+            nextButton.addEventListener('click', () => {
+                nextSlide();
+                resetInterval();
+            });
+
+            prevButton.addEventListener('click', () => {
+                prevSlide();
+                resetInterval();
+            });
+            
+            function startInterval() {
+                slideInterval = setInterval(nextSlide, 3000);
+            }
+            
+            function resetInterval() {
+                clearInterval(slideInterval);
+                startInterval();
+            }
+
+            startInterval();
+
+            const surpriseButton = document.getElementById('surprise-button');
+            const surpriseMessage = document.getElementById('surprise-message');
+            const mainContent = document.querySelector('.main-content');
+            
+            surpriseButton.addEventListener('click', () => {
+                createConfetti();
+                mainContent.style.transition = 'opacity 0.5s ease';
+                mainContent.style.opacity = '0';
+                surpriseMessage.classList.add('visible');
+            });
+            
+            function createConfetti() {
+                const confettiContainer = document.getElementById('confetti-container');
+                const colors = ['#fbc2eb', '#a6c1ee', '#f7e1d3', '#e4d7f7', '#ff85c0'];
+                for(let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    confetti.style.height = `${Math.random() * 10 + 5}px`;
+                    confetti.style.width = `${Math.random() * 5 + 5}px`;
+                    confettiContainer.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }
+            }
+            
+            document.body.addEventListener('click', (e) => {
+                if (e.target.id === 'surprise-button' || e.target.closest('#surprise-button')) return;
+
+                const heart = document.createElement('span');
+                heart.classList.add('pop-heart');
+                heart.textContent = '❤️';
+                heart.style.left = `${e.clientX - 10}px`;
+                heart.style.top = `${e.clientY - 10}px`;
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
